@@ -123,6 +123,9 @@ input:focus::placeholder {
 #newMeetingDay {
   display: inline-block;
   min-height: 40px;
+  margin: 0 2em;
+  font-size: 1.2em;
+  font-weight: bold;
 }
 
 #newMeetingDay.hasDay {

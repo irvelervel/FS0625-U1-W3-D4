@@ -24,13 +24,16 @@ const months = [
 // devo poter immagazzinare in una struttura dati infiniti appuntamenti per ogni giorno del calendario
 
 // [
-// [], [], [], [], []
-// [], [], [], [], []
-// [], [], [], [], []
-// [], [], [], [], []
-// [], [], [], [], []
-// [], [], [], [], []
+//   [], [], [], [], []
+//   [], [], [], [], []
+//   [], [], [], [], []
+//   [], [], [], [], []
+//   [], [], [], [], []
+//   [], [], [], [], []
 // ]
+
+const appointments = []
+console.log('APPOINTMENTS INIZIALMENTE', appointments)
 
 const now = new Date() // questo crea in JS un "OGGETTO DATA" sull'ISTANTE CORRENTE
 // new Date() impareremo in U2 essere una "funzione costruttore"
@@ -84,6 +87,9 @@ const createCellsInCalendar = function () {
   // dobbiamo creare una cella numberOfDays volte
   for (let i = 0; i < numberOfDays; i++) {
     // per es. 31 volte...
+    // prima di tutto inserisco un "cassettino" nell'"armadio" appointments
+    appointments.push([])
+
     const dayCell = document.createElement('div') // <div></div>
     dayCell.classList.add('day') // <div class="day"></div>
     const dayCellValue = document.createElement('h3') // <h3></h3>
@@ -94,6 +100,18 @@ const createCellsInCalendar = function () {
       // se questa cella rappresenterà il giorno di oggi, la coloro
       dayCellValue.classList.add('color-epic')
     }
+
+    // prima di appendere la cella alla pagina, la arricchisco anche di un EVENT LISTENER
+    // la renderò sensibile agli eventi di tipo "click"
+    dayCellValue.addEventListener('click', function (e) {
+      // questa funzione si attiverà ogni volta che cliccherò su una qualsiasi delle celle: proviamola!
+      console.log('CLICCATA CELLA!', e)
+      //   ora dovrei andare a recuperare un riferimento per quello span con scritto "Click on a day"
+      const span = document.getElementById('newMeetingDay') // <span>Click on a day</span>
+      // ...e dovrei riempirlo con lo stesso numero della cella su cui ho appena cliccato
+      span.textContent = i + 1
+    })
+
     // appendo alla cella l'h3
     dayCell.appendChild(dayCellValue) // <div class="day"> <h3>1</h3> </div>
     // appendo la cella al calendario
@@ -115,6 +133,30 @@ const createCellsInCalendar = function () {
   //     // appendo la cella al calendario
   //     calendarSection.appendChild(dayCell)
   //   })
+
+  //   vediamo ora com'è appointments dopo la creazione delle celle
+  console.log('APPOINTMENTS ALLA FINE', appointments)
 }
 
 createCellsInCalendar()
+
+// assegniamo il comportamento all'invio del form, in modo da salvare nel "cassettino" corretto l'evento appena inserito
+const eventForm = document.querySelector('form')
+eventForm.addEventListener('submit', function (e) {
+  // ogni evento che si scatena nel browser si porta dietro un oggetto, che tipicamente si chiama "e", "event"
+  // questo oggetto evento trasporta molte informazioni riguardo a quello che si è appena scatenato ()
+  //   come avete visto, ogni FORM html se inviato ha un comportamento "di default": aggiorna la pagina
+  //   ogni volta che interagite con l'evento di submit di un form voi come PRIMA RIGA dovete ANNULLARE questo comportamento di default!
+  e.preventDefault() // IMPEDISCE AL COMPORTAMENTO DI DEFAULT DEL FORM (il riavvio della pagina) DI VENIRE ESEGUITO!
+  console.log('OGGETTO EVENTO', e)
+  //   ora la pagina non si aggiornerà più e possiamo procedere al salvataggio nell'array appointments del nostro nuovo appuntamento
+  //   raccogliamo i dati relativi all'appuntamento che abbiamo inserito e salviamoli nel cassetto giusto
+  // giorno cliccato
+  const day = document.getElementById('newMeetingDay').textContent // '25'
+  const time = document.getElementById('newMeetingTime').value // quando avete dei campi <input /> il valore riempito si recupera con .value, es '12:00'
+  const name = document.getElementById('newMeetingName').value // 'Pranzo di Natale'
+  const appointmentToSave = time + ' - ' + name // '12:00 - Pranzo di Natale'
+  //   vado a salvare l'appuntamento nel "cassettino" giusto: quello con indice day-1
+  appointments[parseInt(day) - 1].push(appointmentToSave) // seleziono il cassettino con indice day-1 però dopo aver convertito day da stringa a number
+  console.log('DOPO SALVATAGGIO', appointments)
+})
