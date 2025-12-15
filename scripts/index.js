@@ -21,6 +21,17 @@ const months = [
   'DICEMBRE', // 11
 ]
 
+// devo poter immagazzinare in una struttura dati infiniti appuntamenti per ogni giorno del calendario
+
+// [
+// [], [], [], [], []
+// [], [], [], [], []
+// [], [], [], [], []
+// [], [], [], [], []
+// [], [], [], [], []
+// [], [], [], [], []
+// ]
+
 const now = new Date() // questo crea in JS un "OGGETTO DATA" sull'ISTANTE CORRENTE
 // new Date() impareremo in U2 essere una "funzione costruttore"
 // now è un OGGETTO pieno di metodi e proprietà utili relativi al tempo e alla data
@@ -63,3 +74,47 @@ const numberOfDaysInCurrentMonth = function () {
 }
 
 // a questo punto dovrò semplicemente ripetere la creazione di una singola cella del calendario numberOfDaysInCurrentMonth() volte
+// il passo successivo sarà CREARE le CELLE nel calendario; poiché quest'operazione dipende dal numero delle caselle da creare non
+// abbiamo potuto farlo nella parte STATICA della pagina (html) abbiamo dovuto delegare JS
+const createCellsInCalendar = function () {
+  // dobbiamo creare un numero di celle pari al numero dei giorni del mese corrente
+  // recuperiamo prima di tutto un riferimento alla parte di HTML che ospiterà le nostre celle
+  const calendarSection = document.getElementById('calendar') // <section id="calendar"></section>
+  const numberOfDays = numberOfDaysInCurrentMonth() // 31
+  // dobbiamo creare una cella numberOfDays volte
+  for (let i = 0; i < numberOfDays; i++) {
+    // per es. 31 volte...
+    const dayCell = document.createElement('div') // <div></div>
+    dayCell.classList.add('day') // <div class="day"></div>
+    const dayCellValue = document.createElement('h3') // <h3></h3>
+    dayCellValue.textContent = i + 1 // dall'1 al 31 x dicembre
+    // CHICCA: illuminiamo la cella corrispondente al giorno di oggi
+    if (i + 1 === now.getDate()) {
+      // comparo il valore della cella con il giorno di oggi
+      // se questa cella rappresenterà il giorno di oggi, la coloro
+      dayCellValue.classList.add('color-epic')
+    }
+    // appendo alla cella l'h3
+    dayCell.appendChild(dayCellValue) // <div class="day"> <h3>1</h3> </div>
+    // appendo la cella al calendario
+    calendarSection.appendChild(dayCell)
+  }
+
+  // UTILIZZANDO FOREACH
+  // creo un array tipo [0, 1, 2, 3, 4 etc.]
+  //   const arrayOfNumbers = Array.from(Array(numberOfDaysInCurrentMonth()).keys())
+  //   console.log(arrayOfNumbers)
+  //   arrayOfNumbers.forEach((n) => {
+  //     // n è uno degli elementi dell'array alla volta (un numero da 0 a 30)
+  //     const dayCell = document.createElement('div') // <div></div>
+  //     dayCell.classList.add('day') // <div class="day"></div>
+  //     const dayCellValue = document.createElement('h3') // <h3></h3>
+  //     dayCellValue.textContent = n + 1 // dall'1 al 31 x dicembre
+  //     // appendo alla cella l'h3
+  //     dayCell.appendChild(dayCellValue) // <div class="day"> <h3>1</h3> </div>
+  //     // appendo la cella al calendario
+  //     calendarSection.appendChild(dayCell)
+  //   })
+}
+
+createCellsInCalendar()
