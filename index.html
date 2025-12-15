@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./assets/styles.css" />
+    <title>EpiCalendar</title>
+  </head>
+  <body>
+    <div class="container">
+      <main>
+        <h1>
+          <!-- QUI RIEMPIRÒ CON IL NOME DEL MESE -->
+        </h1>
+        <section id="calendar">
+          <!-- qui dentro andremo a inserire le celle del nostro calendario
+             in numero variabile! -->
+        </section>
+        <!-- sezione degli appuntamenti -->
+        <section id="addMeeting">
+          <span id="newMeetingDay">
+            <!-- qui ci andrà a finire il GIORNO che selezioneremo dal calendario -->
+            <!-- valore iniziale: -->
+            Click on a day!
+          </span>
+          <form>
+            <!-- un form è una collezione di input fields e bottoni -->
+            <div>
+              <h4>Meeting Time</h4>
+              <input type="time" id="newMeetingTime" required />
+            </div>
+            <div>
+              <h4>Meeting Name</h4>
+              <input
+                type="text"
+                id="newMeetingName"
+                required
+                placeholder="Dentist, Dinner etc."
+              />
+            </div>
+            <div>
+              <!-- questo pulsante riceve automaticamente da HTML un type="submit",
+                 per il fatto di essere contenuto dentro un tag <form> -->
+              <button>Save Event</button>
+            </div>
+          </form>
+        </section>
+      </main>
+      <div id="appointments">
+        <!-- questa sezione sarà NASCOSTA di default -->
+        <h2>Appointments for this day:</h2>
+        <ul id="appointmentsList">
+          <!-- nel caso la giornata selezionata avesse degli eventi precedentemente salvati,
+             questa lista si popolerà di tali eventi e la sezione appointments verrà mostrata -->
+        </ul>
+      </div>
+    </div>
+    <script src="./scripts/index.js"></script>
+  </body>
+</html>
